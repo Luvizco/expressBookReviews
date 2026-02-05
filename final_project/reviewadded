@@ -1,2 +1,2 @@
 curl -b cookie.txt -c cookie.txt -X PUT -H "Content-Type: application/json" -d "{\"review\":\"Great book!\"}" http://localhost:5000/customer/auth/review/1
-The review for the book with ISBN 1 has been added/updated.
+{"message":"The review for the book with ISBN 1 has been added/updated."}

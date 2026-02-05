@@ -1,0 +1,44 @@
+# Submission Answers
+
+## Task 1: GitHub Repo Fork Check
+curl -s https://api.github.com/repos/luvizco/expressBookReviews | jq '.parent.full_name'
+"ibm-developer-skills-network/expressBookReviews"
+
+## Task 2: Get All Books
+curl http://localhost:5000/
+{"1":{"author":"Chinua Achebe","title":"Things Fall Apart","reviews":{}},"2":{"author":"Hans Christian Andersen","title":"Fairy tales","reviews":{}},"3":{"author":"Dante Alighieri","title":"The Divine Comedy","reviews":{}},"4":{"author":"Unknown","title":"The Epic Of Gilgamesh","reviews":{}},"5":{"author":"Unknown","title":"The Book Of Job","reviews":{}},"6":{"author":"Unknown","title":"One Thousand and One Nights","reviews":{}},"7":{"author":"Unknown","title":"Nj\u00e1l's Saga","reviews":{}},"8":{"author":"Jane Austen","title":"Pride and Prejudice","reviews":{}},"9":{"author":"Honor\u00e9 de Balzac","title":"Le P\u00e8re Goriot","reviews":{}},"10":{"author":"Samuel Beckett","title":"Molloy, Malone Dies, The Unnamable, the trilogy","reviews":{}}}
+
+## Task 3: Get Books by ISBN
+curl http://localhost:5000/isbn/1
+{"author":"Chinua Achebe","title":"Things Fall Apart","reviews":{}}
+
+## Task 4: Get Books by Author
+curl http://localhost:5000/author/Chinua%20Achebe
+[{"author":"Chinua Achebe","title":"Things Fall Apart","reviews":{}}]
+
+## Task 5: Get Books by Title
+curl http://localhost:5000/title/Things%20Fall%20Apart
+[{"author":"Chinua Achebe","title":"Things Fall Apart","reviews":{}}]
+
+## Task 6: Get Book Review
+curl http://localhost:5000/review/1
+{}
+
+## Task 7: Register User
+curl -X POST -H "Content-Type: application/json" -d "{\"username\":\"yadhu\",\"password\":\"pass123\"}" http://localhost:5000/register
+{"message":"User successfully registred. Now you can login"}
+
+## Task 8: Login User
+curl -X POST -H "Content-Type: application/json" -d "{\"username\":\"yadhu\",\"password\":\"pass123\"}" http://localhost:5000/customer/login
+{"message":"User successfully logged in"}
+
+## Task 9: Add/Modify Review
+curl -b cookie.txt -c cookie.txt -X PUT -H "Content-Type: application/json" -d "{\"review\":\"Great book!\"}" http://localhost:5000/customer/auth/review/1
+{"message":"The review for the book with ISBN 1 has been added/updated."}
+
+## Task 10: Delete Review
+curl -b cookie.txt -c cookie.txt -X DELETE http://localhost:5000/customer/auth/review/1
+{"message":"Reviews for the ISBN 1 posted by the user yadhu deleted."}
+
+## Task 11: General.js GitHub URL
+https://github.com/luvizco/expressBookReviews/blob/main/final_project/router/general.js
