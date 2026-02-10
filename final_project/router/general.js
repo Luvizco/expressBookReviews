@@ -94,7 +94,11 @@ function getFromAuthor(author) {
         output.push(book_);
       }
     }
-    resolve(output);
+    if (output.length > 0) {
+      resolve(output);
+    } else {
+      reject("No books found by this author");
+    }
   })
 }
 
@@ -108,7 +112,11 @@ function getFromTitle(title) {
         output.push(book_);
       }
     }
-    resolve(output);
+    if (output.length > 0) {
+      resolve(output);
+    } else {
+      reject("No books found with this title");
+    }
   })
 }
 
@@ -130,14 +138,16 @@ public_users.get('/async/isbn/:isbn', function (req, res) {
 public_users.get('/async/author/:author', function (req, res) {
   getFromAuthor(req.params.author)
     .then(
-      result => res.send(JSON.stringify(result, null, 4))
+      result => res.send(JSON.stringify(result, null, 4)),
+      error => res.status(404).json({ message: error })
     );
 });
 
 public_users.get('/async/title/:title', function (req, res) {
   getFromTitle(req.params.title)
     .then(
-      result => res.send(JSON.stringify(result, null, 4))
+      result => res.send(JSON.stringify(result, null, 4)),
+      error => res.status(404).json({ message: error })
     );
 });
 
